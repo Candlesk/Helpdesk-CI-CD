@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Semgrep
         run: |
-          docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:latest \
+          docker run --rm -v "$PWD:/src" -w /src --entrypoint semgrep semgrep/semgrep:latest \
             scan --config auto --config ci/semgrep.yml \
             --error --severity ERROR --metrics off
 
@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Trivy filesystem scan
         run: |
-          docker run --rm -v "$PWD:/repo" aquasec/trivy:latest \
+          docker run --rm -v "$PWD:/repo" --entrypoint trivy aquasec/trivy:latest \
             fs --scanners vuln --exit-code 1 --severity HIGH,CRITICAL \
             --skip-dirs .git /repo
 
@@ -43,7 +43,7 @@ jobs:
           fetch-depth: 0
       - name: Gitleaks (full history)
         run: |
-          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:latest \
+          docker run --rm -v "$PWD:/repo" --entrypoint gitleaks ghcr.io/gitleaks/gitleaks:latest \
             detect --source /repo --redact --exit-code 1
 
   iac:
@@ -53,7 +53,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Trivy config scan
         run: |
-          docker run --rm -v "$PWD:/repo" aquasec/trivy:latest \
+          docker run --rm -v "$PWD:/repo" --entrypoint trivy aquasec/trivy:latest \
             config --exit-code 1 --severity HIGH,CRITICAL /repo/deploy
 
   image:
@@ -68,7 +68,7 @@ jobs:
           # Block on fixable HIGH/CRITICAL findings. Unfixed base-image CVEs
           # are tracked separately (docs/blocking-policy.md §2).
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
-            aquasec/trivy:latest image --exit-code 1 --ignore-unfixed \
+            --entrypoint trivy aquasec/trivy:latest image --exit-code 1 --ignore-unfixed \
             --severity HIGH,CRITICAL "$IMAGE"
 
   dast:
