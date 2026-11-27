@@ -1,0 +1,45 @@
+groups:
+  - name: helpdesk-security
+    rules:
+      - alert: SQLiAttempt
+        expr: increase(helpdesk_suspicious_requests_total{pattern="sqli"}[5m]) > 0
+        for: 0m
+        labels:
+          severity: high
+        annotations:
+          summary: "SQL injection pattern detected"
+          description: >-
+            The application matched an SQLi signature in a request. Follow the
+            SQLi runbook in docs/incident-response.md.
+
+      - alert: XSSAttempt
+        expr: increase(helpdesk_suspicious_requests_total{pattern="xss"}[5m]) > 0
+        for: 0m
+        labels:
+          severity: medium
+        annotations:
+          summary: "XSS pattern detected"
+
+      - alert: BruteForce
+        expr: increase(helpdesk_auth_failures_total[5m]) > 20
+        for: 1m
+        labels:
+          severity: high
+        annotations:
+          summary: "More than 20 failed logins in 5 minutes"
+
+      - alert: ForbiddenSpike
+        expr: increase(helpdesk_http_requests_total{status="403"}[5m]) > 10
+        for: 1m
+        labels:
+          severity: medium
+        annotations:
+          summary: "Spike of 403 responses (possible authorization probing)"
+
+      - alert: AppDown
+        expr: up{job="helpdesk"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "HelpDesk is not being scraped"

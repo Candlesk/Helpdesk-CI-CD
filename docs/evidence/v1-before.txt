@@ -1,0 +1,10 @@
+# V1 SQL injection — before fix
+
+Normal search as alice (q=VPN):
+href="/tickets/1"
+
+Payload: ' OR 1=1) --
+href="/tickets/1"
+href="/tickets/2"
+href="/tickets/3"
+href="/tickets/4"

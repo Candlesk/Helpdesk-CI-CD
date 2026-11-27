@@ -1,0 +1,7 @@
+# V1 SQL injection — after fix (parameterised query)
+
+Normal search as alice (q=VPN):
+href="/tickets/1"
+
+Payload: ' OR 1=1) --  (must NOT leak other users' tickets)
+(no tickets returned)

@@ -1,0 +1,11 @@
+# V5 Hardcoded session key — after fix (rotated key from environment)
+
+A cookie forged with the OLD leaked key is rejected:
+GET /admin with forged cookie -> HTTP 401
+
+A real login as dave still works:
+POST /login -> HTTP 303
+GET /admin -> HTTP 200
+
+The key is no longer in the source (read from SECRET_KEY env, fail closed).
+10:SECRET_KEY = os.environ["SECRET_KEY"]  # fail closed: KeyError if unset

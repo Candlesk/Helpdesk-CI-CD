@@ -1,0 +1,18 @@
+# Gitleaks configuration.
+# The intentionally hardcoded secret in app/config.py MUST still be detected;
+# only placeholder/example files are allow-listed.
+
+[[rules]]
+id = "helpdesk-hardcoded-session-secret"
+description = "Hardcoded session signing key"
+# Only literal values. Shell expansions such as
+# SECRET_KEY="$(openssl rand -base64 48)" are how the key is generated and
+# must not be reported as a leak.
+regex = '''(?i)SECRET_KEY\s*=\s*["'][A-Za-z0-9+/_.=-]{16,}["']'''
+tags = ["secret", "session"]
+
+[allowlist]
+paths = [
+  '''\.env\.example$''',
+  '''docs/''',
+]

@@ -1,0 +1,41 @@
+# Attack detection — SQLi (fixed version, local compose + Prometheus)
+
+Date: 2026-11-11T12:32:28Z  |  environment: local docker compose
+Actor: alice (user), payload: ' OR 1=1) --
+
+## 1. Structured application log (request id correlates the event)
+app-1  | {"ts": "2026-11-11T12:31:41.002117+00:00", "level": "warning", "event": "security.suspicious_request", "request_id": "236e8202ba734174ba2fa3862a8afa06", "pattern": "sqli", "method": "GET", "path": "/tickets", "source_ip": "172.21.0.1"}
+
+## 2. Prometheus metric
+increase over 5m = 3.3979535152430898 | labels: {'app': 'helpdesk', 'env': 'local', 'instance': 'app:8000', 'job': 'helpdesk', 'pattern': 'sqli'}
+
+## 3. Firing alert (GET http://localhost:9090/api/v1/alerts)
+{
+    "status": "success",
+    "data": {
+        "alerts": [
+            {
+                "labels": {
+                    "alertname": "SQLiAttempt",
+                    "app": "helpdesk",
+                    "env": "local",
+                    "instance": "app:8000",
+                    "job": "helpdesk",
+                    "pattern": "sqli",
+                    "severity": "high"
+                },
+                "annotations": {
+                    "description": "The application matched an SQLi signature in a request. Follow the SQLi runbook in docs/incident-response.md.",
+                    "summary": "SQL injection pattern detected"
+                },
+                "state": "firing",
+                "activeAt": "2026-11-11T12:31:56.55568252Z",
+                "value": "3.329159630255088e+00"
+            }
+        ]
+    }
+}
+
+## 4. Response to the payload on the fixed version
+No data returned: the query is parameterised, so the payload is a literal
+search string. The attempt is still logged and alerted on.

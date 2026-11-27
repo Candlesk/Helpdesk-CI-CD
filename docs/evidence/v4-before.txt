@@ -1,0 +1,7 @@
+# V4 Missing role check — before fix
+
+GET /admin as alice -> HTTP 200
+POST /admin/users/1/role role=admin -> HTTP 303
+
+Admin link now visible to alice:
+Admin

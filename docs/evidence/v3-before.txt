@@ -1,0 +1,4 @@
+# V3 IDOR — before fix
+
+Alice (user 1) requests Bob's ticket /tickets/2:
+Payroll portal shows the wrong salary — HelpDesk

@@ -1,0 +1,9 @@
+[FAIL risk=3] Cross Site Scripting (Persistent) — http://localhost:8000/tickets/1 (param: body)
+[FAIL risk=3] Cross Site Scripting (Persistent) — http://localhost:8000/tickets/2 (param: body)
+[FAIL risk=3] Cross Site Scripting (Persistent) — http://localhost:8000/tickets/3 (param: body)
+[FAIL risk=3] Cross Site Scripting (Reflected) — http://localhost:8000/tickets/1/comments (param: body)
+[FAIL risk=3] Cross Site Scripting (Reflected) — http://localhost:8000/tickets/2/comments (param: body)
+[FAIL risk=3] Cross Site Scripting (Reflected) — http://localhost:8000/tickets/3/comments (param: body)
+[FAIL risk=3] SQL Injection — http://localhost:8000/tickets?q=%27 (param: q)
+
+7 finding(s) at or above risk 3.

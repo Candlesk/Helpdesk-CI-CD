@@ -1,0 +1,15 @@
+# V2 Stored XSS — after fix (autoescaping restored + CSP)
+
+POST comment payload <script>alert('XSS')</script>
+HTTP 303
+
+Rendered output (escaped, not executable):
+&lt;script&gt;alert(&#39;XSS&#39;)&lt;/script&gt;
+
+Raw executable <script>alert('XSS')</script> present?
+NO
+
+Security headers:
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+x-content-type-options: nosniff
+referrer-policy: no-referrer

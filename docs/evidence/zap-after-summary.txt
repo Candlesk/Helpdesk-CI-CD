@@ -1,0 +1,8 @@
+ZAP authenticated scan — fixed version (v1-fixed)
+
+risk=2 Absence of Anti-CSRF Tokens (5 instance(s))
+risk=0 Authentication Request Identified (1 instance(s))
+risk=0 Session Management Response Identified (323 instance(s))
+risk=0 User Controllable HTML Element Attribute (Potential XSS) (1 instance(s))
+
+Policy gate (High threshold): PASS — no findings at risk >= 3.

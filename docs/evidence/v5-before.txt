@@ -1,0 +1,9 @@
+# V5 Hardcoded session key — before fix
+
+Forged cookie for user_id=4 (dave, admin) using the key from app/config.py:
+eyJ1c2VyX2lkIjogNH0=.avRU1Q.bsEYiVbPTIT79cB9_mHLlezBLis...
+
+GET /admin with the forged cookie:
+Dave Gharbi
+User administration
+Dave Gharbi

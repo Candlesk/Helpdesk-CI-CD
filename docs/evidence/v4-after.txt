@@ -1,0 +1,6 @@
+# V4 Missing role check — after fix (require_admin dependency)
+
+GET /admin as alice -> HTTP 403
+POST /admin/users/1/role role=admin as alice -> HTTP 403
+
+Admin still cannot be reached by alice (no privilege escalation).

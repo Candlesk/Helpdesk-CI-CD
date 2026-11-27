@@ -1,0 +1,22 @@
+# V6 Vulnerable dependency — after fix
+
+## Installed versions
+fastapi 0.162.4
+starlette 1.3.1
+jinja2 3.1.6
+python-multipart 0.0.30
+
+## Trivy filesystem scan (fixable HIGH/CRITICAL)
+│ requirements.txt │ pip  │        0        │
+exit code: 0 (clean)
+
+## Trivy image scan, --ignore-unfixed (fixable HIGH/CRITICAL)
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+exit code: 0 (clean)
+
+## Residual risk: unfixed base-image CVEs
+HIGH/CRITICAL with no upstream fix: 47
+These are reported and tracked, not blocking (docs/blocking-policy.md §2).
+The Debian base image is refreshed at build time with 'apt-get upgrade'.

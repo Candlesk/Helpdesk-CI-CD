@@ -1,0 +1,6 @@
+# V3 IDOR — after fix (object-level authorization)
+
+Alice (user 1) requests Bob's ticket /tickets/2:
+HTTP 403
+Alice requests her own ticket /tickets/1:
+HTTP 200

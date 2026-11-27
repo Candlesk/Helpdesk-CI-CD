@@ -1,0 +1,3489 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.0",
+	"@generated": "Wed, 11 Nov 2026 12:18:52",
+	"created": "2026-11-11T12:18:52.823902643Z",
+	"insights":[
+		{
+			"level": "Low",
+			"reason": "Warning",
+			"site": "",
+			"key": "insight.log.warn",
+			"description": "ZAP warnings logged - see the zap.log file for details",
+			"statistic": "15"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8001",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "50"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8001",
+			"key": "insight.code.3xx",
+			"description": "Percentage of responses with status code 3xx",
+			"statistic": "24"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8001",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "25"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8001",
+			"key": "insight.endpoint.ctype.application/json",
+			"description": "Percentage of endpoints with content type application/json",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8001",
+			"key": "insight.endpoint.ctype.text/css",
+			"description": "Percentage of endpoints with content type text/css",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8001",
+			"key": "insight.endpoint.ctype.text/html",
+			"description": "Percentage of endpoints with content type text/html",
+			"statistic": "66"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8001",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "67"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8001",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "32"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8001",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "323"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8001",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "74"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://localhost:8001",
+			"@host": "localhost",
+			"@port": "8001",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "10202",
+					"alertRef": "10202",
+					"alert": "Absence of Anti-CSRF Tokens",
+					"name": "Absence of Anti-CSRF Tokens",
+					"riskcode": "2",
+					"confidence": "1",
+					"riskdesc": "Medium (Low)",
+					"desc": "<p>No Anti-CSRF tokens were found in a HTML submission form.</p><p>A cross-site request forgery is an attack that involves forcing a victim to send an HTTP request to a target destination without their knowledge or intent in order to perform an action as the victim. The underlying cause is application functionality using predictable URL/form actions in a repeatable way. The nature of the attack is that CSRF exploits the trust that a web site has for a user. By contrast, cross-site scripting (XSS) exploits the trust that a user has for a web site. Like XSS, CSRF attacks are not necessarily cross-site, but they can be. Cross-site request forgery is also known as CSRF, XSRF, one-click attack, session riding, confused deputy, and sea surf.</p><p></p><p>CSRF attacks are effective in a number of situations, including:</p><p>    * The victim has an active session on the target site.</p><p>    * The victim is authenticated via HTTP auth on the target site.</p><p>    * The victim is on the same local network as the target site.</p><p></p><p>CSRF has primarily been used to perform an action against a target site using the victim's privileges, but recent techniques have been discovered to disclose information by gaining access to the response. The risk of information disclosure is dramatically increased when the target site is vulnerable to XSS, because XSS can be used as a platform for CSRF, allowing the attack to operate within the bounds of the same-origin policy.</p>",
+					"instances":[ 
+						{
+							"id": "5",
+							"uri": "http://localhost:8001",
+							"nodeName": "http:\/\/localhost:8001",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form method=\"post\" action=\"/logout\" class=\"inline\">",
+							"otherinfo": "No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 1: \"\" ]."
+						},
+						{
+							"id": "6",
+							"uri": "http://localhost:8001",
+							"nodeName": "http:\/\/localhost:8001",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form method=\"post\" action=\"/tickets\">",
+							"otherinfo": "No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 3: \"subject\" ]."
+						},
+						{
+							"id": "15",
+							"uri": "http://localhost:8001/tickets",
+							"nodeName": "http:\/\/localhost:8001\/tickets",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form method=\"post\" action=\"/logout\" class=\"inline\">",
+							"otherinfo": "No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 1: \"\" ]."
+						},
+						{
+							"id": "13",
+							"uri": "http://localhost:8001/tickets/214",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/214",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form method=\"post\" action=\"/logout\" class=\"inline\">",
+							"otherinfo": "No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 1: \"\" ]."
+						},
+						{
+							"id": "14",
+							"uri": "http://localhost:8001/tickets/214",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/214",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form method=\"post\" action=\"/tickets/214/comments\">",
+							"otherinfo": "No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 2: \"\" ]."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Phase: Architecture and Design</p><p>Use a vetted library or framework that does not allow this weakness to occur or provides constructs that make this weakness easier to avoid.</p><p>For example, use anti-CSRF packages such as the OWASP CSRFGuard.</p><p></p><p>Phase: Implementation</p><p>Ensure that your application is free of cross-site scripting issues, because most CSRF defenses can be bypassed using attacker-controlled script.</p><p></p><p>Phase: Architecture and Design</p><p>Generate a unique nonce for each form, place the nonce into the form, and verify the nonce upon receipt of the form. Be sure that the nonce is not predictable (CWE-330).</p><p>Note that this can be bypassed using XSS.</p><p></p><p>Identify especially dangerous operations. When the user performs a dangerous operation, send a separate confirmation request to ensure that the user intended to perform that operation.</p><p>Note that this can be bypassed using XSS.</p><p></p><p>Use the ESAPI Session Management control.</p><p>This control includes a component for CSRF.</p><p></p><p>Do not use the GET method for any request that triggers a state change.</p><p></p><p>Phase: Implementation</p><p>Check the HTTP Referer header to see if the request originated from an expected page. This could break legitimate functionality, because users or proxies may have disabled sending the Referer for privacy reasons.</p>",
+					"otherinfo": "<p>No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 1: \"\" ].</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html</p><p>https://cwe.mitre.org/data/definitions/352.html</p>",
+					"cweid": "352",
+					"wascid": "9",
+					"sourceid": "3"
+				},
+				{
+					"pluginid": "10111",
+					"alertRef": "10111",
+					"alert": "Authentication Request Identified",
+					"name": "Authentication Request Identified",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>The given request has been identified as an authentication request. The 'Other Info' field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to \"Auto-Detect\" then this rule will change the authentication to match the request identified.</p>",
+					"instances":[ 
+						{
+							"id": "0",
+							"uri": "http://localhost:8001/login",
+							"nodeName": "http:\/\/localhost:8001\/login ()(password,username)",
+							"method": "POST",
+							"param": "username",
+							"attack": "",
+							"evidence": "password",
+							"otherinfo": "userParam=username\nuserValue=alice\npasswordParam=password"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>userParam=username</p><p>userValue=alice</p><p>passwordParam=password</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "12"
+				},
+				{
+					"pluginid": "10112",
+					"alertRef": "10112",
+					"alert": "Session Management Response Identified",
+					"name": "Session Management Response Identified",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to \"Auto-Detect\" then this rule will change the session management to use the tokens identified.</p>",
+					"instances":[ 
+						{
+							"id": "2",
+							"uri": "http://localhost:8001",
+							"nodeName": "http:\/\/localhost:8001",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "7",
+							"uri": "http://localhost:8001/robots.txt",
+							"nodeName": "http:\/\/localhost:8001\/robots.txt",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "8",
+							"uri": "http://localhost:8001/sitemap.xml",
+							"nodeName": "http:\/\/localhost:8001\/sitemap.xml",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "11",
+							"uri": "http://localhost:8001/tickets",
+							"nodeName": "http:\/\/localhost:8001\/tickets",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "672",
+							"uri": "http://localhost:8001/tickets?q=ZAP",
+							"nodeName": "http:\/\/localhost:8001\/tickets (q)",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "661",
+							"uri": "http://localhost:8001/tickets/1",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/1",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "644",
+							"uri": "http://localhost:8001/tickets/10",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/10",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "362",
+							"uri": "http://localhost:8001/tickets/100",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/100",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "357",
+							"uri": "http://localhost:8001/tickets/101",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/101",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "356",
+							"uri": "http://localhost:8001/tickets/102",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/102",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "350",
+							"uri": "http://localhost:8001/tickets/103",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/103",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "351",
+							"uri": "http://localhost:8001/tickets/104",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/104",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "345",
+							"uri": "http://localhost:8001/tickets/105",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/105",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "344",
+							"uri": "http://localhost:8001/tickets/106",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/106",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "339",
+							"uri": "http://localhost:8001/tickets/107",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/107",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "338",
+							"uri": "http://localhost:8001/tickets/108",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/108",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "333",
+							"uri": "http://localhost:8001/tickets/109",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/109",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "635",
+							"uri": "http://localhost:8001/tickets/11",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/11",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "332",
+							"uri": "http://localhost:8001/tickets/110",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/110",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "327",
+							"uri": "http://localhost:8001/tickets/111",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/111",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "320",
+							"uri": "http://localhost:8001/tickets/112",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/112",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "326",
+							"uri": "http://localhost:8001/tickets/113",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/113",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "321",
+							"uri": "http://localhost:8001/tickets/114",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/114",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "316",
+							"uri": "http://localhost:8001/tickets/115",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/115",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "308",
+							"uri": "http://localhost:8001/tickets/116",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/116",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "314",
+							"uri": "http://localhost:8001/tickets/117",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/117",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "309",
+							"uri": "http://localhost:8001/tickets/118",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/118",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "302",
+							"uri": "http://localhost:8001/tickets/119",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/119",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "629",
+							"uri": "http://localhost:8001/tickets/12",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/12",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "300",
+							"uri": "http://localhost:8001/tickets/120",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/120",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "297",
+							"uri": "http://localhost:8001/tickets/121",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/121",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "291",
+							"uri": "http://localhost:8001/tickets/122",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/122",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "290",
+							"uri": "http://localhost:8001/tickets/123",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/123",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "285",
+							"uri": "http://localhost:8001/tickets/124",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/124",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "284",
+							"uri": "http://localhost:8001/tickets/125",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/125",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "279",
+							"uri": "http://localhost:8001/tickets/126",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/126",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "273",
+							"uri": "http://localhost:8001/tickets/127",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/127",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "278",
+							"uri": "http://localhost:8001/tickets/128",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/128",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "272",
+							"uri": "http://localhost:8001/tickets/129",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/129",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "630",
+							"uri": "http://localhost:8001/tickets/13",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/13",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "267",
+							"uri": "http://localhost:8001/tickets/130",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/130",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "261",
+							"uri": "http://localhost:8001/tickets/131",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/131",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "266",
+							"uri": "http://localhost:8001/tickets/132",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/132",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "260",
+							"uri": "http://localhost:8001/tickets/133",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/133",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "256",
+							"uri": "http://localhost:8001/tickets/134",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/134",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "254",
+							"uri": "http://localhost:8001/tickets/135",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/135",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "249",
+							"uri": "http://localhost:8001/tickets/136",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/136",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "248",
+							"uri": "http://localhost:8001/tickets/137",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/137",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "243",
+							"uri": "http://localhost:8001/tickets/138",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/138",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "242",
+							"uri": "http://localhost:8001/tickets/139",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/139",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "623",
+							"uri": "http://localhost:8001/tickets/14",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/14",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "238",
+							"uri": "http://localhost:8001/tickets/140",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/140",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "236",
+							"uri": "http://localhost:8001/tickets/141",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/141",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "230",
+							"uri": "http://localhost:8001/tickets/142",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/142",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "233",
+							"uri": "http://localhost:8001/tickets/143",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/143",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "227",
+							"uri": "http://localhost:8001/tickets/144",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/144",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "224",
+							"uri": "http://localhost:8001/tickets/145",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/145",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "221",
+							"uri": "http://localhost:8001/tickets/146",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/146",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "218",
+							"uri": "http://localhost:8001/tickets/147",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/147",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "213",
+							"uri": "http://localhost:8001/tickets/148",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/148",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "211",
+							"uri": "http://localhost:8001/tickets/149",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/149",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "624",
+							"uri": "http://localhost:8001/tickets/15",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/15",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "205",
+							"uri": "http://localhost:8001/tickets/150",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/150",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "206",
+							"uri": "http://localhost:8001/tickets/151",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/151",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "201",
+							"uri": "http://localhost:8001/tickets/152",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/152",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "197",
+							"uri": "http://localhost:8001/tickets/153",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/153",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "194",
+							"uri": "http://localhost:8001/tickets/154",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/154",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "188",
+							"uri": "http://localhost:8001/tickets/155",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/155",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "191",
+							"uri": "http://localhost:8001/tickets/156",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/156",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "185",
+							"uri": "http://localhost:8001/tickets/157",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/157",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "182",
+							"uri": "http://localhost:8001/tickets/158",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/158",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "179",
+							"uri": "http://localhost:8001/tickets/159",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/159",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "618",
+							"uri": "http://localhost:8001/tickets/16",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/16",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "176",
+							"uri": "http://localhost:8001/tickets/160",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/160",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "173",
+							"uri": "http://localhost:8001/tickets/161",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/161",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "170",
+							"uri": "http://localhost:8001/tickets/162",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/162",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "167",
+							"uri": "http://localhost:8001/tickets/163",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/163",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "164",
+							"uri": "http://localhost:8001/tickets/164",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/164",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "161",
+							"uri": "http://localhost:8001/tickets/165",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/165",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "158",
+							"uri": "http://localhost:8001/tickets/166",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/166",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "151",
+							"uri": "http://localhost:8001/tickets/167",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/167",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "155",
+							"uri": "http://localhost:8001/tickets/168",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/168",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "149",
+							"uri": "http://localhost:8001/tickets/169",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/169",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "617",
+							"uri": "http://localhost:8001/tickets/17",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/17",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "146",
+							"uri": "http://localhost:8001/tickets/170",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/170",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "141",
+							"uri": "http://localhost:8001/tickets/171",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/171",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "140",
+							"uri": "http://localhost:8001/tickets/172",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/172",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "134",
+							"uri": "http://localhost:8001/tickets/173",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/173",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "135",
+							"uri": "http://localhost:8001/tickets/174",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/174",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "129",
+							"uri": "http://localhost:8001/tickets/175",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/175",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "128",
+							"uri": "http://localhost:8001/tickets/176",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/176",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "123",
+							"uri": "http://localhost:8001/tickets/177",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/177",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "122",
+							"uri": "http://localhost:8001/tickets/178",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/178",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "116",
+							"uri": "http://localhost:8001/tickets/179",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/179",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "612",
+							"uri": "http://localhost:8001/tickets/18",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/18",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "117",
+							"uri": "http://localhost:8001/tickets/180",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/180",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "111",
+							"uri": "http://localhost:8001/tickets/181",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/181",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "110",
+							"uri": "http://localhost:8001/tickets/182",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/182",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "98",
+							"uri": "http://localhost:8001/tickets/183",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/183",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "105",
+							"uri": "http://localhost:8001/tickets/184",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/184",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "99",
+							"uri": "http://localhost:8001/tickets/185",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/185",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "104",
+							"uri": "http://localhost:8001/tickets/186",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/186",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "92",
+							"uri": "http://localhost:8001/tickets/187",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/187",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "87",
+							"uri": "http://localhost:8001/tickets/188",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/188",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "93",
+							"uri": "http://localhost:8001/tickets/189",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/189",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "611",
+							"uri": "http://localhost:8001/tickets/19",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/19",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "86",
+							"uri": "http://localhost:8001/tickets/190",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/190",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "80",
+							"uri": "http://localhost:8001/tickets/191",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/191",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "81",
+							"uri": "http://localhost:8001/tickets/192",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/192",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "74",
+							"uri": "http://localhost:8001/tickets/193",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/193",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "69",
+							"uri": "http://localhost:8001/tickets/194",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/194",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "75",
+							"uri": "http://localhost:8001/tickets/195",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/195",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "68",
+							"uri": "http://localhost:8001/tickets/196",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/196",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "63",
+							"uri": "http://localhost:8001/tickets/197",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/197",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "62",
+							"uri": "http://localhost:8001/tickets/198",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/198",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "57",
+							"uri": "http://localhost:8001/tickets/199",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/199",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "606",
+							"uri": "http://localhost:8001/tickets/20",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/20",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "50",
+							"uri": "http://localhost:8001/tickets/200",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/200",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "56",
+							"uri": "http://localhost:8001/tickets/201",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/201",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "51",
+							"uri": "http://localhost:8001/tickets/202",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/202",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "45",
+							"uri": "http://localhost:8001/tickets/203",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/203",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "44",
+							"uri": "http://localhost:8001/tickets/204",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/204",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "41",
+							"uri": "http://localhost:8001/tickets/205",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/205",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "33",
+							"uri": "http://localhost:8001/tickets/206",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/206",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "32",
+							"uri": "http://localhost:8001/tickets/207",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/207",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "38",
+							"uri": "http://localhost:8001/tickets/208",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/208",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "29",
+							"uri": "http://localhost:8001/tickets/209",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/209",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "605",
+							"uri": "http://localhost:8001/tickets/21",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/21",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "26",
+							"uri": "http://localhost:8001/tickets/210",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/210",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "23",
+							"uri": "http://localhost:8001/tickets/211",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/211",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "17",
+							"uri": "http://localhost:8001/tickets/212",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/212",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "20",
+							"uri": "http://localhost:8001/tickets/213",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/213",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "12",
+							"uri": "http://localhost:8001/tickets/214",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/214",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "600",
+							"uri": "http://localhost:8001/tickets/22",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/22",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "599",
+							"uri": "http://localhost:8001/tickets/23",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/23",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "594",
+							"uri": "http://localhost:8001/tickets/24",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/24",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "593",
+							"uri": "http://localhost:8001/tickets/25",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/25",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "589",
+							"uri": "http://localhost:8001/tickets/26",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/26",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "587",
+							"uri": "http://localhost:8001/tickets/27",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/27",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "584",
+							"uri": "http://localhost:8001/tickets/28",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/28",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "577",
+							"uri": "http://localhost:8001/tickets/29",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/29",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "650",
+							"uri": "http://localhost:8001/tickets/3",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/3",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "578",
+							"uri": "http://localhost:8001/tickets/30",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/30",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "571",
+							"uri": "http://localhost:8001/tickets/31",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/31",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "572",
+							"uri": "http://localhost:8001/tickets/32",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/32",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "566",
+							"uri": "http://localhost:8001/tickets/33",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/33",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "565",
+							"uri": "http://localhost:8001/tickets/34",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/34",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "561",
+							"uri": "http://localhost:8001/tickets/35",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/35",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "557",
+							"uri": "http://localhost:8001/tickets/36",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/36",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "554",
+							"uri": "http://localhost:8001/tickets/37",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/37",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "551",
+							"uri": "http://localhost:8001/tickets/38",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/38",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "548",
+							"uri": "http://localhost:8001/tickets/39",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/39",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "545",
+							"uri": "http://localhost:8001/tickets/40",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/40",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "542",
+							"uri": "http://localhost:8001/tickets/41",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/41",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "539",
+							"uri": "http://localhost:8001/tickets/42",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/42",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "536",
+							"uri": "http://localhost:8001/tickets/43",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/43",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "533",
+							"uri": "http://localhost:8001/tickets/44",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/44",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "530",
+							"uri": "http://localhost:8001/tickets/45",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/45",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "527",
+							"uri": "http://localhost:8001/tickets/46",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/46",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "524",
+							"uri": "http://localhost:8001/tickets/47",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/47",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "521",
+							"uri": "http://localhost:8001/tickets/48",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/48",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "518",
+							"uri": "http://localhost:8001/tickets/49",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/49",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "652",
+							"uri": "http://localhost:8001/tickets/5",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/5",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "515",
+							"uri": "http://localhost:8001/tickets/50",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/50",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "512",
+							"uri": "http://localhost:8001/tickets/51",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/51",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "509",
+							"uri": "http://localhost:8001/tickets/52",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/52",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "506",
+							"uri": "http://localhost:8001/tickets/53",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/53",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "503",
+							"uri": "http://localhost:8001/tickets/54",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/54",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "500",
+							"uri": "http://localhost:8001/tickets/55",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/55",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "497",
+							"uri": "http://localhost:8001/tickets/56",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/56",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "494",
+							"uri": "http://localhost:8001/tickets/57",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/57",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "491",
+							"uri": "http://localhost:8001/tickets/58",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/58",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "488",
+							"uri": "http://localhost:8001/tickets/59",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/59",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "656",
+							"uri": "http://localhost:8001/tickets/6",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/6",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "485",
+							"uri": "http://localhost:8001/tickets/60",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/60",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "482",
+							"uri": "http://localhost:8001/tickets/61",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/61",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "479",
+							"uri": "http://localhost:8001/tickets/62",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/62",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "476",
+							"uri": "http://localhost:8001/tickets/63",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/63",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "473",
+							"uri": "http://localhost:8001/tickets/64",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/64",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "470",
+							"uri": "http://localhost:8001/tickets/65",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/65",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "467",
+							"uri": "http://localhost:8001/tickets/66",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/66",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "464",
+							"uri": "http://localhost:8001/tickets/67",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/67",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "461",
+							"uri": "http://localhost:8001/tickets/68",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/68",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "458",
+							"uri": "http://localhost:8001/tickets/69",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/69",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "647",
+							"uri": "http://localhost:8001/tickets/7",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/7",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "455",
+							"uri": "http://localhost:8001/tickets/70",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/70",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "452",
+							"uri": "http://localhost:8001/tickets/71",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/71",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "447",
+							"uri": "http://localhost:8001/tickets/72",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/72",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "446",
+							"uri": "http://localhost:8001/tickets/73",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/73",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "441",
+							"uri": "http://localhost:8001/tickets/74",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/74",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "440",
+							"uri": "http://localhost:8001/tickets/75",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/75",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "435",
+							"uri": "http://localhost:8001/tickets/76",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/76",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "434",
+							"uri": "http://localhost:8001/tickets/77",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/77",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "430",
+							"uri": "http://localhost:8001/tickets/78",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/78",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "428",
+							"uri": "http://localhost:8001/tickets/79",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/79",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "641",
+							"uri": "http://localhost:8001/tickets/8",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/8",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "424",
+							"uri": "http://localhost:8001/tickets/80",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/80",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "421",
+							"uri": "http://localhost:8001/tickets/81",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/81",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "418",
+							"uri": "http://localhost:8001/tickets/82",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/82",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "415",
+							"uri": "http://localhost:8001/tickets/83",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/83",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "410",
+							"uri": "http://localhost:8001/tickets/84",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/84",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "407",
+							"uri": "http://localhost:8001/tickets/85",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/85",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "404",
+							"uri": "http://localhost:8001/tickets/86",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/86",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "401",
+							"uri": "http://localhost:8001/tickets/87",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/87",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "398",
+							"uri": "http://localhost:8001/tickets/88",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/88",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "395",
+							"uri": "http://localhost:8001/tickets/89",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/89",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "637",
+							"uri": "http://localhost:8001/tickets/9",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/9",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "392",
+							"uri": "http://localhost:8001/tickets/90",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/90",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "389",
+							"uri": "http://localhost:8001/tickets/91",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/91",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "386",
+							"uri": "http://localhost:8001/tickets/92",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/92",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "383",
+							"uri": "http://localhost:8001/tickets/93",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/93",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "380",
+							"uri": "http://localhost:8001/tickets/94",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/94",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "377",
+							"uri": "http://localhost:8001/tickets/95",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/95",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "374",
+							"uri": "http://localhost:8001/tickets/96",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/96",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "371",
+							"uri": "http://localhost:8001/tickets/97",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/97",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "368",
+							"uri": "http://localhost:8001/tickets/98",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/98",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "365",
+							"uri": "http://localhost:8001/tickets/99",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/99",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "1",
+							"uri": "http://localhost:8001/login",
+							"nodeName": "http:\/\/localhost:8001\/login ()(password,username)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "671",
+							"uri": "http://localhost:8001/tickets",
+							"nodeName": "http:\/\/localhost:8001\/tickets ()(body,subject)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "756",
+							"uri": "http://localhost:8001/tickets/111/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/111\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "754",
+							"uri": "http://localhost:8001/tickets/112/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/112\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "757",
+							"uri": "http://localhost:8001/tickets/113/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/113\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "755",
+							"uri": "http://localhost:8001/tickets/114/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/114\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "752",
+							"uri": "http://localhost:8001/tickets/115/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/115\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "751",
+							"uri": "http://localhost:8001/tickets/116/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/116\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "753",
+							"uri": "http://localhost:8001/tickets/117/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/117\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "750",
+							"uri": "http://localhost:8001/tickets/118/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/118\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "748",
+							"uri": "http://localhost:8001/tickets/119/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/119\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "747",
+							"uri": "http://localhost:8001/tickets/120/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/120\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "749",
+							"uri": "http://localhost:8001/tickets/121/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/121\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "745",
+							"uri": "http://localhost:8001/tickets/122/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/122\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "746",
+							"uri": "http://localhost:8001/tickets/123/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/123\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "743",
+							"uri": "http://localhost:8001/tickets/124/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/124\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "744",
+							"uri": "http://localhost:8001/tickets/125/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/125\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "742",
+							"uri": "http://localhost:8001/tickets/126/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/126\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "740",
+							"uri": "http://localhost:8001/tickets/127/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/127\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "741",
+							"uri": "http://localhost:8001/tickets/128/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/128\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "738",
+							"uri": "http://localhost:8001/tickets/129/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/129\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "739",
+							"uri": "http://localhost:8001/tickets/130/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/130\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "736",
+							"uri": "http://localhost:8001/tickets/131/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/131\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "737",
+							"uri": "http://localhost:8001/tickets/132/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/132\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "735",
+							"uri": "http://localhost:8001/tickets/133/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/133\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "734",
+							"uri": "http://localhost:8001/tickets/134/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/134\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "733",
+							"uri": "http://localhost:8001/tickets/135/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/135\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "731",
+							"uri": "http://localhost:8001/tickets/136/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/136\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "732",
+							"uri": "http://localhost:8001/tickets/137/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/137\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "730",
+							"uri": "http://localhost:8001/tickets/138/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/138\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "729",
+							"uri": "http://localhost:8001/tickets/140/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/140\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "728",
+							"uri": "http://localhost:8001/tickets/141/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/141\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "726",
+							"uri": "http://localhost:8001/tickets/142/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/142\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "727",
+							"uri": "http://localhost:8001/tickets/143/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/143\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "725",
+							"uri": "http://localhost:8001/tickets/144/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/144\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "724",
+							"uri": "http://localhost:8001/tickets/145/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/145\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "723",
+							"uri": "http://localhost:8001/tickets/146/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/146\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "722",
+							"uri": "http://localhost:8001/tickets/147/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/147\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "721",
+							"uri": "http://localhost:8001/tickets/148/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/148\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "720",
+							"uri": "http://localhost:8001/tickets/149/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/149\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "718",
+							"uri": "http://localhost:8001/tickets/150/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/150\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "719",
+							"uri": "http://localhost:8001/tickets/151/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/151\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "717",
+							"uri": "http://localhost:8001/tickets/152/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/152\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "716",
+							"uri": "http://localhost:8001/tickets/153/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/153\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "715",
+							"uri": "http://localhost:8001/tickets/154/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/154\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "713",
+							"uri": "http://localhost:8001/tickets/155/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/155\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "714",
+							"uri": "http://localhost:8001/tickets/156/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/156\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "712",
+							"uri": "http://localhost:8001/tickets/157/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/157\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "711",
+							"uri": "http://localhost:8001/tickets/158/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/158\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "710",
+							"uri": "http://localhost:8001/tickets/159/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/159\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "709",
+							"uri": "http://localhost:8001/tickets/160/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/160\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "708",
+							"uri": "http://localhost:8001/tickets/161/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/161\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "707",
+							"uri": "http://localhost:8001/tickets/162/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/162\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "706",
+							"uri": "http://localhost:8001/tickets/163/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/163\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "704",
+							"uri": "http://localhost:8001/tickets/164/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/164\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "705",
+							"uri": "http://localhost:8001/tickets/165/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/165\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "703",
+							"uri": "http://localhost:8001/tickets/166/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/166\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "701",
+							"uri": "http://localhost:8001/tickets/167/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/167\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "702",
+							"uri": "http://localhost:8001/tickets/168/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/168\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "700",
+							"uri": "http://localhost:8001/tickets/169/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/169\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "699",
+							"uri": "http://localhost:8001/tickets/170/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/170\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "698",
+							"uri": "http://localhost:8001/tickets/171/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/171\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "697",
+							"uri": "http://localhost:8001/tickets/172/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/172\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "696",
+							"uri": "http://localhost:8001/tickets/173/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/173\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "695",
+							"uri": "http://localhost:8001/tickets/174/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/174\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "693",
+							"uri": "http://localhost:8001/tickets/175/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/175\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "694",
+							"uri": "http://localhost:8001/tickets/176/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/176\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "692",
+							"uri": "http://localhost:8001/tickets/177/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/177\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "691",
+							"uri": "http://localhost:8001/tickets/178/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/178\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "689",
+							"uri": "http://localhost:8001/tickets/179/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/179\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "690",
+							"uri": "http://localhost:8001/tickets/180/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/180\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "688",
+							"uri": "http://localhost:8001/tickets/181/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/181\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "687",
+							"uri": "http://localhost:8001/tickets/182/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/182\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "685",
+							"uri": "http://localhost:8001/tickets/183/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/183\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "686",
+							"uri": "http://localhost:8001/tickets/184/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/184\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "683",
+							"uri": "http://localhost:8001/tickets/185/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/185\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "684",
+							"uri": "http://localhost:8001/tickets/186/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/186\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "682",
+							"uri": "http://localhost:8001/tickets/187/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/187\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "680",
+							"uri": "http://localhost:8001/tickets/188/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/188\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "681",
+							"uri": "http://localhost:8001/tickets/189/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/189\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "679",
+							"uri": "http://localhost:8001/tickets/190/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/190\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "677",
+							"uri": "http://localhost:8001/tickets/191/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/191\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "675",
+							"uri": "http://localhost:8001/tickets/192/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/192\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "673",
+							"uri": "http://localhost:8001/tickets/193/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/193\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "669",
+							"uri": "http://localhost:8001/tickets/194/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/194\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "670",
+							"uri": "http://localhost:8001/tickets/195/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/195\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "668",
+							"uri": "http://localhost:8001/tickets/196/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/196\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "667",
+							"uri": "http://localhost:8001/tickets/197/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/197\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "666",
+							"uri": "http://localhost:8001/tickets/198/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/198\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "665",
+							"uri": "http://localhost:8001/tickets/199/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/199\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "660",
+							"uri": "http://localhost:8001/tickets/200/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/200\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "662",
+							"uri": "http://localhost:8001/tickets/201/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/201\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "657",
+							"uri": "http://localhost:8001/tickets/202/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/202\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "583",
+							"uri": "http://localhost:8001/tickets/203/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/203\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "562",
+							"uri": "http://localhost:8001/tickets/204/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/204\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "560",
+							"uri": "http://localhost:8001/tickets/205/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/205\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "414",
+							"uri": "http://localhost:8001/tickets/206/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/206\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "413",
+							"uri": "http://localhost:8001/tickets/207/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/207\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "427",
+							"uri": "http://localhost:8001/tickets/208/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/208\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "307",
+							"uri": "http://localhost:8001/tickets/209/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/209\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "296",
+							"uri": "http://localhost:8001/tickets/210/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/210\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "306",
+							"uri": "http://localhost:8001/tickets/211/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/211\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "217",
+							"uri": "http://localhost:8001/tickets/212/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/212\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "200",
+							"uri": "http://localhost:8001/tickets/213/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/213\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "203",
+							"uri": "http://localhost:8001/tickets/214/comments",
+							"nodeName": "http:\/\/localhost:8001\/tickets\/214\/comments ()(body)",
+							"method": "POST",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						},
+						{
+							"id": "4",
+							"uri": "http://localhost:8001",
+							"nodeName": "http:\/\/localhost:8001",
+							"method": "GET",
+							"param": "helpdesk_session",
+							"attack": "",
+							"evidence": "helpdesk_session",
+							"otherinfo": "cookie:helpdesk_session"
+						}
+					],
+					"count": "323",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>cookie:helpdesk_session</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "8"
+				},
+				{
+					"pluginid": "10031",
+					"alertRef": "10031",
+					"alert": "User Controllable HTML Element Attribute (Potential XSS)",
+					"name": "User Controllable HTML Element Attribute (Potential XSS)",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>This check looks at user-supplied input in query string parameters and POST data to identify where certain HTML attribute values might be controlled. This provides hot-spot detection for XSS (cross-site scripting) that will require further review by a security analyst to determine exploitability.</p>",
+					"instances":[ 
+						{
+							"id": "678",
+							"uri": "http://localhost:8001/tickets?q=ZAP",
+							"nodeName": "http:\/\/localhost:8001\/tickets (q)",
+							"method": "GET",
+							"param": "q",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8001/tickets?q=ZAP\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nq=ZAP\n\nThe user-controlled value was:\nzap"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Validate all input and sanitize output it before writing to any HTML attributes.</p>",
+					"otherinfo": "<p>User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:</p><p></p><p>http://localhost:8001/tickets?q=ZAP</p><p></p><p>appears to include user input in:</p><p>a(n) [input] tag [value] attribute</p><p></p><p>The user input found was:</p><p>q=ZAP</p><p></p><p>The user-controlled value was:</p><p>zap</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html</p>",
+					"cweid": "20",
+					"wascid": "20",
+					"sourceid": "708"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}
