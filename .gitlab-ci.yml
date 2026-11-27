@@ -53,7 +53,7 @@ sast:
     name: semgrep/semgrep:latest
     entrypoint: [""]
   script:
-    - semgrep scan --config auto --config ci/semgrep.yml
+    - semgrep scan --config p/default --config ci/semgrep.yml
         --error --severity ERROR --metrics off
 
 # --------------------------------------------------------------------------

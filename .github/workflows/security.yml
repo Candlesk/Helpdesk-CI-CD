@@ -20,7 +20,7 @@ jobs:
       - name: Semgrep
         run: |
           docker run --rm -v "$PWD:/src" -w /src --entrypoint semgrep semgrep/semgrep:latest \
-            scan --config auto --config ci/semgrep.yml \
+            scan --config p/default --config ci/semgrep.yml \
             --error --severity ERROR --metrics off
 
   dependencies:
